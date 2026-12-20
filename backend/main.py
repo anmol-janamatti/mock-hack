@@ -51,6 +51,16 @@ def health_check():
     return {"status": "healthy", "database": "connected"}
 
 
+@app.get("/", tags=["Health"])
+def root():
+    """Provide a helpful landing response instead of a 404 at the API root."""
+    return {
+        "message": "Doctor Availability Scheduler Platform API",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 # Register module routers
 app.include_router(doctors.router)
 app.include_router(clinics.router)
